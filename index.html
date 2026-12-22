@@ -200,14 +200,10 @@
 
   <script>
     // =========================================================================
-    // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI (yang berakhiran /exec)
-    // Contoh: 'https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxxx/exec'
-    //
-    // PENTING:
-    // Setiap kali Anda memperbarui kode di Google Apps Script, gunakan menu:
-    //   Deploy -> Manage deployments -> Edit (ikon pensil) -> Version: New version -> Deploy
-    // Dengan begitu URL /exec ini TIDAK BERUBAH dan Vercel otomatis menampilkan versi terbaru
-    // tanpa perlu upload ulang ke GitHub / Vercel!
+    // URL WEB APP GOOGLE APPS SCRIPT (tanpa /a/macros/unsulbar.ac.id/ agar
+    // tidak bentrok multi-login Chrome ketika Who has access = Anyone).
+    // Jika akses dibatasi khusus domain kampus, gunakan versi /a/macros/unsulbar.ac.id/:
+    // 'https://script.google.com/a/macros/unsulbar.ac.id/s/AKfycbx2sfEOMdkpM8Ju0UHAX7ckG9GvA56Klb4FRC5re8yyrrmsmPwT7YQ0yzFV5DFrr30s/exec'
     // =========================================================================
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx2sfEOMdkpM8Ju0UHAX7ckG9GvA56Klb4FRC5re8yyrrmsmPwT7YQ0yzFV5DFrr30s/exec';
 
