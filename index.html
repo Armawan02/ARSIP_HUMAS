@@ -216,7 +216,7 @@
       const splash = document.getElementById('splash-loader');
       const card = document.getElementById('splash-card');
 
-      const isValidUrl = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/i.test(GAS_WEBAPP_URL);
+      const isValidUrl = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+\/|macros\/)s\/[^/]+\/exec/i.test(GAS_WEBAPP_URL);
       if (!isValidUrl) {
         card.innerHTML =
           '<div class="emblem" style="width:56px;height:56px;"><img src="https://unsulbar.ac.id/images/logo-unsulbar.png" alt="Logo UNSULBAR"></div>' +
