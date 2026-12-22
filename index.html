@@ -15,58 +15,35 @@
   <meta property="og:image" content="https://unsulbar.ac.id/images/logo-unsulbar.png">
   <meta property="og:type" content="website">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <!-- Font & Chart.js (dibutuhkan oleh aplikasi yang dimuat dinamis dari GAS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
+  <style id="boot-splash-style">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
+      min-height: 100%;
       background: #f5f6f8;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-
-    #gas-frame {
+    #boot-splash {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      border: none;
-      display: block;
-      background: #f5f6f8;
-    }
-
-    /* Splash Loader saat pertama membuka halaman */
-    #splash-loader {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
+      z-index: 9999;
       background: #f5f6f8;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
-
-    #splash-loader.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-card {
+    .boot-card {
       background: #ffffff;
       border: 1px solid #e4e4e7;
       border-radius: 16px;
       padding: 28px 32px;
-      max-width: 340px;
+      max-width: 360px;
       width: 100%;
       text-align: center;
       box-shadow: 0 18px 44px rgba(24, 24, 27, 0.1);
@@ -75,8 +52,7 @@
       align-items: center;
       gap: 14px;
     }
-
-    .orbital {
+    .boot-orbital {
       position: relative;
       width: 72px;
       height: 72px;
@@ -84,28 +60,25 @@
       align-items: center;
       justify-content: center;
     }
-
-    .ring-outer {
+    .boot-ring-outer {
       position: absolute;
       inset: 0;
       border-radius: 50%;
       border: 2.5px solid rgba(124, 18, 41, 0.14);
       border-top-color: #7c1229;
       border-right-color: #7c1229;
-      animation: spin 0.9s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+      animation: bootSpin 0.9s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
     }
-
-    .ring-inner {
+    .boot-ring-inner {
       position: absolute;
       inset: 7px;
       border-radius: 50%;
       border: 2px solid rgba(217, 164, 4, 0.18);
       border-bottom-color: #eab308;
       border-left-color: #eab308;
-      animation: spinReverse 1.25s linear infinite;
+      animation: bootSpinRev 1.25s linear infinite;
     }
-
-    .emblem {
+    .boot-emblem {
       width: 42px;
       height: 42px;
       display: flex;
@@ -113,42 +86,18 @@
       justify-content: center;
       padding: 4px;
     }
-
-    .emblem img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .splash-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #18181b;
-    }
-
-    .splash-sub {
-      font-size: 12px;
-      color: #71717a;
-      margin-top: -8px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background: #f4f4f5;
-      overflow: hidden;
-    }
-
-    .progress-fill {
+    .boot-emblem img { width: 100%; height: 100%; object-fit: contain; }
+    .boot-title { font-size: 14.5px; font-weight: 700; color: #18181b; }
+    .boot-sub { font-size: 12px; color: #71717a; margin-top: -8px; }
+    .boot-track { width: 100%; height: 4px; border-radius: 999px; background: #f4f4f5; overflow: hidden; }
+    .boot-fill {
       height: 100%;
       width: 40%;
       border-radius: 999px;
       background: linear-gradient(90deg, #7c1229, #eab308);
-      animation: glide 1.15s ease-in-out infinite;
+      animation: bootGlide 1.15s ease-in-out infinite;
     }
-
-    .setup-warning {
+    .boot-err {
       background: #fef2f2;
       border: 1px solid #fecaca;
       color: #991b1b;
@@ -157,90 +106,146 @@
       font-size: 12.5px;
       line-height: 1.5;
       text-align: left;
+      width: 100%;
     }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .boot-btn {
+      margin-top: 4px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      background: #7c1229;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
     }
-
-    @keyframes spinReverse {
-      to { transform: rotate(-360deg); }
-    }
-
-    @keyframes glide {
+    @keyframes bootSpin { to { transform: rotate(360deg); } }
+    @keyframes bootSpinRev { to { transform: rotate(-360deg); } }
+    @keyframes bootGlide {
       0% { transform: translateX(-110%); }
       100% { transform: translateX(300%); }
     }
   </style>
 </head>
 <body>
-  <div id="splash-loader">
-    <div class="splash-card" id="splash-card">
-      <div class="orbital">
-        <div class="ring-outer"></div>
-        <div class="ring-inner"></div>
-        <div class="emblem">
+  <div id="boot-splash">
+    <div class="boot-card" id="boot-card">
+      <div class="boot-orbital">
+        <div class="boot-ring-outer"></div>
+        <div class="boot-ring-inner"></div>
+        <div class="boot-emblem">
           <img src="https://unsulbar.ac.id/images/logo-unsulbar.png" alt="Logo UNSULBAR">
         </div>
       </div>
-      <div class="splash-title">Arsip Digital Humas</div>
-      <div class="splash-sub">Universitas Sulawesi Barat</div>
-      <div class="progress-track">
-        <div class="progress-fill"></div>
-      </div>
+      <div class="boot-title">Arsip Digital Humas</div>
+      <div class="boot-sub">Menghubungkan ke server Google Apps Script...</div>
+      <div class="boot-track"><div class="boot-fill"></div></div>
     </div>
   </div>
 
-  <iframe
-    id="gas-frame"
-    title="Arsip Digital Humas UNSULBAR"
-    allow="fullscreen; autoplay; clipboard-read; clipboard-write"
-    allowfullscreen
-  ></iframe>
-
   <script>
     // =========================================================================
-    // URL WEB APP GOOGLE APPS SCRIPT (tanpa /a/macros/unsulbar.ac.id/ agar
-    // tidak bentrok multi-login Chrome ketika Who has access = Anyone).
-    // Jika akses dibatasi khusus domain kampus, gunakan versi /a/macros/unsulbar.ac.id/:
-    // 'https://script.google.com/a/macros/unsulbar.ac.id/s/AKfycbx2sfEOMdkpM8Ju0UHAX7ckG9GvA56Klb4FRC5re8yyrrmsmPwT7YQ0yzFV5DFrr30s/exec'
+    // ZERO-IFRAME VERCEL LOADER UNTUK GOOGLE APPS SCRIPT
+    // - Tanpa iframe -> 100% bebas error "Sorry, unable to open the file"
+    // - Cukup upload 1 file ini ke GitHub/Vercel SEKALI SAJA.
+    // - Setiap perubahan UI / backend di Google Apps Script (New version)
+    //   otomatis langsung tampil di Vercel!
     // =========================================================================
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx2sfEOMdkpM8Ju0UHAX7ckG9GvA56Klb4FRC5re8yyrrmsmPwT7YQ0yzFV5DFrr30s/exec';
 
-    (function () {
-      const frame = document.getElementById('gas-frame');
-      const splash = document.getElementById('splash-loader');
-      const card = document.getElementById('splash-card');
-
-      const isValidUrl = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+\/|macros\/)s\/[^/]+\/exec/i.test(GAS_WEBAPP_URL);
-      if (!isValidUrl) {
-        card.innerHTML =
-          '<div class="emblem" style="width:56px;height:56px;"><img src="https://unsulbar.ac.id/images/logo-unsulbar.png" alt="Logo UNSULBAR"></div>' +
-          '<div class="splash-title">URL Google Apps Script Belum Diisi</div>' +
-          '<div class="setup-warning">' +
-            'Buka file <strong>index.html</strong> lalu ganti nilai <code>GAS_WEBAPP_URL</code> dengan URL Web App Google Apps Script Anda yang berakhiran <code>/exec</code>.' +
-          '</div>';
-        return;
+    // Polyfill google.script.run menggunakan fetch() POST (text/plain agar bebas CORS preflight)
+    (function installGasFetchBridge() {
+      function createRunner(successCb, failureCb) {
+        return new Proxy({}, {
+          get: function (_, prop) {
+            if (prop === 'withSuccessHandler') {
+              return function (fn) { return createRunner(fn, failureCb); };
+            }
+            if (prop === 'withFailureHandler') {
+              return function (fn) { return createRunner(successCb, fn); };
+            }
+            return function () {
+              const args = Array.prototype.slice.call(arguments);
+              fetch(GAS_WEBAPP_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ fn: String(prop), args: args }),
+                redirect: 'follow'
+              })
+                .then(function (resp) {
+                  if (!resp.ok) {
+                    throw new Error('Server merespons status HTTP ' + resp.status);
+                  }
+                  return resp.text();
+                })
+                .then(function (txt) {
+                  let parsed;
+                  try {
+                    parsed = JSON.parse(txt);
+                  } catch (e) {
+                    throw new Error('Respon server tidak valid. Pastikan Code.gs sudah diperbarui dan di-deploy sebagai New version dengan Who has access = Anyone.');
+                  }
+                  if (typeof successCb === 'function') successCb(parsed);
+                })
+                .catch(function (err) {
+                  if (typeof failureCb === 'function') failureCb(err);
+                });
+            };
+          }
+        });
       }
 
-      // Teruskan query parameter dari URL Vercel ke Google Apps Script jika ada
-      const targetUrl = GAS_WEBAPP_URL + (window.location.search || '');
-      let hidden = false;
+      window.google = window.google || {};
+      window.google.script = window.google.script || {};
+      window.google.script.run = createRunner(null, null);
+    })();
 
-      function hideSplash() {
-        if (hidden) return;
-        hidden = true;
-        splash.classList.add('hidden');
+    // Muat tampilan (CSS, HTML, JS) terbaru langsung dari Google Apps Script (?mode=app)
+    (async function bootFromGas() {
+      const bootCard = document.getElementById('boot-card');
+      try {
+        const resp = await fetch(GAS_WEBAPP_URL + '?mode=app', {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        if (!resp.ok) {
+          throw new Error('HTTP ' + resp.status);
+        }
+        const rawText = await resp.text();
+        let bundle;
+        try {
+          bundle = JSON.parse(rawText);
+        } catch (e) {
+          throw new Error(
+            'Apps Script belum diperbarui ke versi Zero-Iframe. Pastikan Anda sudah menyalin Code.gs & Scripts.html terbaru ke Apps Script lalu Deploy -> Manage deployments -> Edit -> New version -> Deploy.'
+          );
+        }
+        if (!bundle || !bundle.ok) {
+          throw new Error((bundle && bundle.error) || 'Gagal memuat bundle aplikasi.');
+        }
+
+        if (bundle.title) document.title = bundle.title;
+
+        // 1. Pasang CSS aplikasi dari Styles.html
+        const styleEl = document.createElement('style');
+        styleEl.textContent = bundle.styles || '';
+        document.head.appendChild(styleEl);
+
+        // 2. Pasang HTML aplikasi dari Index.html
+        document.body.innerHTML = bundle.bodyHtml || '';
+
+        // 3. Jalankan JS aplikasi dari Scripts.html
+        const scriptEl = document.createElement('script');
+        scriptEl.textContent = bundle.scriptCode || '';
+        document.body.appendChild(scriptEl);
+      } catch (err) {
+        bootCard.innerHTML =
+          '<div class="boot-emblem" style="width:52px;height:52px;"><img src="https://unsulbar.ac.id/images/logo-unsulbar.png" alt="Logo UNSULBAR"></div>' +
+          '<div class="boot-title">Gagal Memuat Aplikasi</div>' +
+          '<div class="boot-err">' + String(err && err.message ? err.message : err) + '</div>' +
+          '<button type="button" class="boot-btn" onclick="location.reload()">Coba Lagi</button>';
       }
-
-      frame.addEventListener('load', function () {
-        setTimeout(hideSplash, 200);
-      });
-
-      // Fallback otomatis maks 5 detik agar splash tidak pernah macet
-      setTimeout(hideSplash, 5000);
-
-      frame.src = targetUrl;
     })();
   </script>
 </body>
