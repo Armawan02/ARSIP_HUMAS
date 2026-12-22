@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Arsip Digital Humas — Universitas Sulawesi Barat</title>
+  <meta name="description" content="Portal Pengelolaan & Dokumentasi Arsip Digital Bagian Hubungan Masyarakat Universitas Sulawesi Barat (UNSULBAR).">
+  <meta name="theme-color" content="#430a17">
+
+  <!-- Favicon & Pratinjau Link (WhatsApp / Media Sosial) -->
+  <link rel="icon" type="image/png" href="https://unsulbar.ac.id/images/logo-unsulbar.png">
+  <link rel="apple-touch-icon" href="https://unsulbar.ac.id/images/logo-unsulbar.png">
+  <meta property="og:title" content="Arsip Digital Humas — UNSULBAR">
+  <meta property="og:description" content="Sistem Pengelolaan & Dokumentasi Arsip Kehumasan Universitas Sulawesi Barat.">
+  <meta property="og:image" content="https://unsulbar.ac.id/images/logo-unsulbar.png">
+  <meta property="og:type" content="website">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #f5f6f8;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    #gas-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background: #f5f6f8;
+    }
+
+    /* Splash Loader saat pertama membuka halaman */
+    #splash-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #f5f6f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    #splash-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 16px;
+      padding: 28px 32px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 44px rgba(24, 24, 27, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .orbital {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px solid rgba(124, 18, 41, 0.14);
+      border-top-color: #7c1229;
+      border-right-color: #7c1229;
+      animation: spin 0.9s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+    }
+
+    .ring-inner {
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 2px solid rgba(217, 164, 4, 0.18);
+      border-bottom-color: #eab308;
+      border-left-color: #eab308;
+      animation: spinReverse 1.25s linear infinite;
+    }
+
+    .emblem {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .splash-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #18181b;
+    }
+
+    .splash-sub {
+      font-size: 12px;
+      color: #71717a;
+      margin-top: -8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #f4f4f5;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 40%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7c1229, #eab308);
+      animation: glide 1.15s ease-in-out infinite;
+    }
+
+    .setup-warning {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes glide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(300%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash-loader">
+    <div class="splash-card" id="splash-card">
+      <div class="orbital">
+        <div class="ring-outer"></div>
+        <div class="ring-inner"></div>
+        <div class="emblem">
+          <img src="https://unsulbar.ac.id/images/logo-unsulbar.png" alt="Logo UNSULBAR">
+        </div>
+      </div>
+      <div class="splash-title">Arsip Digital Humas</div>
+      <div class="splash-sub">Universitas Sulawesi Barat</div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <iframe
+    id="gas-frame"
+    title="Arsip Digital Humas UNSULBAR"
+    allow="fullscreen; autoplay; clipboard-read; clipboard-write"
+    allowfullscreen
+  ></iframe>
+
+  <script>
+    // =========================================================================
+    // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI (yang berakhiran /exec)
+    // Contoh: 'https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxxx/exec'
+    //
+    // PENTING:
+    // Setiap kali Anda memperbarui kode di Google Apps Script, gunakan menu:
+    //   Deploy -> Manage deployments -> Edit (ikon pensil) -> Version: New version -> Deploy
+    // Dengan begitu URL /exec ini TIDAK BERUBAH dan Vercel otomatis menampilkan versi terbaru
+    // tanpa perlu upload ulang ke GitHub / Vercel!
+    // =========================================================================
+    const GAS_WEBAPP_URL = 'GANTI_DENGAN_URL_WEB_APP_GAS_ANDA_DI_SINI';
+
+    (function () {
+      const frame = document.getElementById('gas-frame');
+      const splash = document.getElementById('splash-loader');
+      const card = document.getElementById('splash-card');
+
+      const isValidUrl = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/i.test(GAS_WEBAPP_URL);
+      if (!isValidUrl) {
+        card.innerHTML =
+          '<div class="emblem" style="width:56px;height:56px;"><img src="https://unsulbar.ac.id/images/logo-unsulbar.png" alt="Logo UNSULBAR"></div>' +
+          '<div class="splash-title">URL Google Apps Script Belum Diisi</div>' +
+          '<div class="setup-warning">' +
+            'Buka file <strong>index.html</strong> lalu ganti nilai <code>GAS_WEBAPP_URL</code> dengan URL Web App Google Apps Script Anda yang berakhiran <code>/exec</code>.' +
+          '</div>';
+        return;
+      }
+
+      // Teruskan query parameter dari URL Vercel ke Google Apps Script jika ada
+      const targetUrl = GAS_WEBAPP_URL + (window.location.search || '');
+      let hidden = false;
+
+      function hideSplash() {
+        if (hidden) return;
+        hidden = true;
+        splash.classList.add('hidden');
+      }
+
+      frame.addEventListener('load', function () {
+        setTimeout(hideSplash, 200);
+      });
+
+      // Fallback otomatis maks 5 detik agar splash tidak pernah macet
+      setTimeout(hideSplash, 5000);
+
+      frame.src = targetUrl;
+    })();
+  </script>
+</body>
+</html>
