@@ -201,10 +201,27 @@
       window.google.script.run = createRunner(null, null);
     })();
 
-    // Muat tampilan (CSS, HTML, JS) terbaru langsung dari Google Apps Script (?mode=app)
+    // Muat tampilan (CSS, HTML, JS) terbaru dari Google Apps Script (?mode=app)
+    // Dilengkapi Smart Local Cache (Stale-While-Revalidate) agar kunjungan ulang terbuka instan (<0.5 dtk)
     (async function bootFromGas() {
       const bootCard = document.getElementById('boot-card');
-      try {
+      const CACHE_KEY = 'ARSIP_HUMAS_BUNDLE_CACHE_V1';
+      const skipCache = (window.location.search || '').indexOf('nocache=1') >= 0;
+
+      function mountBundle(bundle) {
+        if (bundle.title) document.title = bundle.title;
+        const styleEl = document.createElement('style');
+        styleEl.textContent = bundle.styles || '';
+        document.head.appendChild(styleEl);
+
+        document.body.innerHTML = bundle.bodyHtml || '';
+
+        const scriptEl = document.createElement('script');
+        scriptEl.textContent = bundle.scriptCode || '';
+        document.body.appendChild(scriptEl);
+      }
+
+      async function fetchFreshBundle() {
         const resp = await fetch(GAS_WEBAPP_URL + '?mode=app', {
           method: 'GET',
           redirect: 'follow'
@@ -224,27 +241,43 @@
         if (!bundle || !bundle.ok) {
           throw new Error((bundle && bundle.error) || 'Gagal memuat bundle aplikasi.');
         }
+        try {
+          localStorage.setItem(CACHE_KEY, rawText);
+        } catch (e) {
+          // Abaikan jika kuota localStorage penuh
+        }
+        return bundle;
+      }
 
-        if (bundle.title) document.title = bundle.title;
+      try {
+        let cachedRaw = null;
+        if (!skipCache) {
+          try { cachedRaw = localStorage.getItem(CACHE_KEY); } catch (e) {}
+        }
 
-        // 1. Pasang CSS aplikasi dari Styles.html
-        const styleEl = document.createElement('style');
-        styleEl.textContent = bundle.styles || '';
-        document.head.appendChild(styleEl);
+        if (cachedRaw) {
+          try {
+            const cachedBundle = JSON.parse(cachedRaw);
+            if (cachedBundle && cachedBundle.ok && cachedBundle.bodyHtml && cachedBundle.scriptCode) {
+              // Tampilkan instan dari cache lokal
+              mountBundle(cachedBundle);
+              // Perbarui cache diam-diam di background untuk kunjungan berikutnya
+              fetchFreshBundle().catch(function () {});
+              return;
+            }
+          } catch (e) {
+            try { localStorage.removeItem(CACHE_KEY); } catch (e2) {}
+          }
+        }
 
-        // 2. Pasang HTML aplikasi dari Index.html
-        document.body.innerHTML = bundle.bodyHtml || '';
-
-        // 3. Jalankan JS aplikasi dari Scripts.html
-        const scriptEl = document.createElement('script');
-        scriptEl.textContent = bundle.scriptCode || '';
-        document.body.appendChild(scriptEl);
+        const freshBundle = await fetchFreshBundle();
+        mountBundle(freshBundle);
       } catch (err) {
         bootCard.innerHTML =
           '<div class="boot-emblem" style="width:52px;height:52px;"><img src="https://unsulbar.ac.id/images/logo-unsulbar.png" alt="Logo UNSULBAR"></div>' +
           '<div class="boot-title">Gagal Memuat Aplikasi</div>' +
           '<div class="boot-err">' + String(err && err.message ? err.message : err) + '</div>' +
-          '<button type="button" class="boot-btn" onclick="location.reload()">Coba Lagi</button>';
+          '<button type="button" class="boot-btn" onclick="try{localStorage.removeItem(\'ARSIP_HUMAS_BUNDLE_CACHE_V1\')}catch(e){};location.reload()">Coba Lagi</button>';
       }
     })();
   </script>
